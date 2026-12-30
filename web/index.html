@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -17,6 +17,7 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Checks where a QR code really goes before you open it, entirely on your device. 22-rule on-device phishing detection with no network calls.">
 
@@ -31,9 +32,24 @@
 
   <title>ScanSafe</title>
   <link rel="manifest" href="manifest.json">
-  <style>html,body{margin:0;background:#000000;}</style>
+  <style>
+    html, body { margin: 0; background: #000; color: #fff; font-family: system-ui, sans-serif; }
+    #startup { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 12px; padding-inline: 24px; text-align: center; }
+    #startup img { border-radius: 16px; }
+    #startup p { margin: 0; font-size: 1.1rem; }
+  </style>
 </head>
 <body>
+  <div id="startup" role="status">
+    <img src="icons/Icon-192.png" width="64" height="64" alt="">
+    <p>Opening ScanSafe…</p>
+  </div>
+  <noscript><style>#startup { display: none; }</style><p>Enable JavaScript to open ScanSafe.</p></noscript>
+  <script>
+    window.addEventListener("flutter-first-frame", () => {
+      document.getElementById("startup")?.remove();
+    }, { once: true });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
